@@ -132,7 +132,8 @@ def icon(size=512):
     surf.write_to_png(str(OUT / "sx-mod-manager-icon.png"))
 
 
-def marquee(w=1200, h=360):
+def marquee(w=1200, h=360, tagline="Mods für Switch-Emulatoren auf Batocera",
+            name="sx-mod-manager-marquee.png"):
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
     cr = cairo.Context(surf)
     isz = 300
@@ -161,12 +162,48 @@ def marquee(w=1200, h=360):
     cr.set_font_size(38)
     cr.move_to(tx + 4, 262)
     cr.set_source_rgb(0.66, 0.68, 0.78)
-    cr.show_text("Mods für Switch-Emulatoren auf Batocera")
-    surf.write_to_png(str(OUT / "sx-mod-manager-marquee.png"))
+    cr.show_text(tagline)
+    surf.write_to_png(str(OUT / name))
+    return OUT / name
+
+
+def banner(w=1280, h=400):
+    """README-Banner mit eigenem dunklen Hintergrund (lesbar in hellem und dunklem GitHub-Design)."""
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
+    cr = cairo.Context(surf)
+    rrect(cr, 4, 4, w - 8, h - 8, 36)
+    cr.save()
+    cr.clip_preserve()
+    bg = cairo.LinearGradient(0, 0, w, h)
+    bg.add_color_stop_rgb(0, 0.13, 0.14, 0.25)
+    bg.add_color_stop_rgb(1, 0.04, 0.045, 0.08)
+    cr.set_source(bg)
+    cr.fill()
+    glow(cr, 120, 40, 420, RED[1], 0.30)
+    glow(cr, w - 80, h + 40, 480, BLUE[1], 0.30)
+    cr.restore()
+    rrect(cr, 4, 4, w - 8, h - 8, 36)
+    cr.set_source_rgba(1, 1, 1, 0.10)
+    cr.set_line_width(2)
+    cr.stroke()
+    tmp = marquee(tagline="Mods for Switch emulators on Batocera", name="_banner_tmp.png")
+    m = cairo.ImageSurface.create_from_png(str(tmp))
+    tmp.unlink()
+    sc = min((w - 100) / m.get_width(), (h - 60) / m.get_height())
+    cr.save()
+    cr.translate((w - m.get_width() * sc) / 2, (h - m.get_height() * sc) / 2)
+    cr.scale(sc, sc)
+    cr.set_source_surface(m, 0, 0)
+    cr.paint()
+    cr.restore()
+    docs = OUT.parent.parent / "docs"
+    docs.mkdir(exist_ok=True)
+    surf.write_to_png(str(docs / "banner.png"))
 
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     icon()
     marquee()
+    banner()
     print("ok:", *sorted(p.name for p in OUT.iterdir()))

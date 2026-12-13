@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="ports/images/sx-mod-manager-marquee.png" alt="SX Mod Manager" width="600">
+  <img src="docs/banner.png" alt="SX Mod Manager" width="640">
 </p>
 
 **SX Mod Manager** is a mod manager for Switch emulators on [Batocera](https://batocera.org).
