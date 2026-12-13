@@ -2,79 +2,80 @@
   <img src="ports/images/sx-mod-manager-marquee.png" alt="SX Mod Manager" width="600">
 </p>
 
-**SX Mod Manager** ist ein Mod-Manager für Switch-Emulatoren unter [Batocera](https://batocera.org).
-Er läuft als Eintrag in der **Ports**-Liste und wird komplett mit dem Controller bedient:
-Spiel wählen, Mods anhaken, fertig.
+**SX Mod Manager** is a mod manager for Switch emulators on [Batocera](https://batocera.org).
+It shows up in the **Ports** list and is fully controller-driven: pick a game, tick the mods you want, done.
 
 <p align="center">
   <img src="docs/games.png" width="49%"> <img src="docs/mods.png" width="49%">
 </p>
 
-## Funktionen
+## Features
 
-- **Erkennt deine Spiele automatisch.** Die Title-ID wird aus der Spieldatei gelesen (NSP, XCI, NSZ, XCZ), kryptische Dateinamen sind also egal. Namen und Bilder kommen aus deinen gescrapten EmulationStation-Daten, sonst aus titledb.
-- **Zeigt die Spielversion** (z. B. 1.6.0) inklusive installiertem Update, damit du passende Mods wählen kannst.
-- **Rund 1000 Mods für über 240 Spiele** aus bekannten GitHub-Sammlungen, also 60 FPS, Auflösung, Ultrawide, Grafik-Fixes und mehr.
-- **Installieren und Entfernen per Knopfdruck**, wahlweise für Ryujinx, Eden/Citron oder beide.
-- **Mod-Pakete werden aufgeteilt**, damit du z. B. nicht 60 FPS und 120 FPS gleichzeitig erwischst.
-- **Tote Download-Links** werden automatisch über die Wayback Machine geladen.
-- **Einstellungen mit Ordner-Browser:** Mod-Ordner je Emulator und den Spiele-Ordner wählst du mit dem Controller.
+- **Detects your games automatically.** The title ID is read from the game file itself (NSP, XCI, NSZ, XCZ), so cryptic file names don't matter. Names and artwork come from your scraped EmulationStation data, with titledb as a fallback.
+- **Shows the installed game version** (e.g. 1.6.0, including updates), so you can pick mods that match.
+- **About 1,000 mods for 240+ games** from well-known GitHub collections: 60 FPS, resolution, ultrawide, graphics fixes and more.
+- **One-button install and removal** for Ryujinx, Eden/Citron or both.
+- **Mod packs are split into single entries**, so you don't end up with 60 FPS and 120 FPS at the same time.
+- **Dead download links** are fetched from the Wayback Machine automatically.
+- **Settings with a folder browser:** choose the mod folder for each emulator and your games folder with the controller.
+
+> The user interface is currently in German.
 
 ## Installation
 
-Per SSH auf Batocera einloggen (Benutzer `root`, Passwort `linux`) und Folgendes ausführen:
+Log in to Batocera via SSH (user `root`, password `linux`) and run:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/schwatter/sx-mod-manager/main/install.sh | bash
 ```
 
-Danach erscheint **SX Mod Manager** in EmulationStation unter **Ports**. Falls nicht, aktualisierst du die Listen über *Start → Spieleinstellungen → Spielelisten aktualisieren*.
+**SX Mod Manager** then appears in EmulationStation under **Ports**. If it doesn't, refresh the lists via *Start → Game Settings → Update Gamelists*.
 
-**Aktualisieren:** denselben Befehl noch einmal ausführen. Einstellungen und installierte Mods bleiben erhalten.
+**Update:** run the same command again. Your settings and installed mods are kept.
 
-**Deinstallieren:**
+**Uninstall:**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/schwatter/sx-mod-manager/main/install.sh | bash -s -- --uninstall
 ```
 
-Bereits installierte Mods in den Emulator-Ordnern bleiben dabei unangetastet.
+Mods already installed in the emulator folders are left untouched.
 
-### Voraussetzungen
+### Requirements
 
-- Batocera mit Switch-Emulation (Ryujinx und/oder Eden/Citron)
-- `prod.keys` in `/userdata/bios/switch/`, die du für die Emulatoren ohnehin brauchst. Damit liest der Manager Title-ID und Version aus den Spieldateien.
-- Internetverbindung
+- Batocera with Switch emulation (Ryujinx and/or Eden/Citron)
+- `prod.keys` in `/userdata/bios/switch/`. The emulators need it anyway, and SX Mod Manager uses it to read the title ID and version from your game files.
+- An internet connection
 
-## Bedienung
+## Controls
 
-| Taste | Funktion |
+| Button | Action |
 |---|---|
-| Steuerkreuz / Stick | Navigieren |
-| **A** | Auswählen, Mod installieren/entfernen |
-| **B** | Zurück |
-| **L / R** | Seitenweise blättern |
-| **Start** | Speichern (Einstellungen), Beenden (Hauptmenü) |
-| **Select + Start** | Sofort beenden |
+| D-pad / stick | Navigate |
+| **A** | Select, install/remove a mod |
+| **B** | Back |
+| **L / R** | Page up / down |
+| **Start** | Save (settings), quit (main menu) |
+| **Select + Start** | Quit immediately |
 
-Auf der Bildschirmtastatur löscht X ein Zeichen, Y setzt ein Leerzeichen, **B** bricht ab und Start bestätigt.
+On-screen keyboard: X deletes a character, Y inserts a space, **B** cancels and Start confirms.
 
 <p align="center"><img src="docs/settings.png" width="60%"></p>
 
-## Ordner
+## Folders
 
-| Was | Wo |
+| What | Where |
 |---|---|
 | App | `/userdata/system/sx-mod-manager/` |
-| Starter | `/userdata/roms/ports/SX-Mod-Manager.sh` |
-| Einstellungen | `/userdata/system/sx-mod-manager/config.json` |
+| Launcher | `/userdata/roms/ports/SX-Mod-Manager.sh` |
+| Settings | `/userdata/system/sx-mod-manager/config.json` |
 | Log | `/userdata/system/logs/sx-mod-manager.log` |
-| Mods Ryujinx (Standard) | `/userdata/saves/switch/ryujinx/mods/contents/<TitleID>/` |
-| Mods Eden/Citron (Standard) | `/userdata/saves/switch/eden_citron/mods/<TitleID>/` |
+| Ryujinx mods (default) | `/userdata/saves/switch/ryujinx/mods/contents/<TitleID>/` |
+| Eden/Citron mods (default) | `/userdata/saves/switch/eden_citron/mods/<TitleID>/` |
 
-## Mod-Quellen
+## Mod sources
 
-Alle Mods stammen von ihren Autoren. Der Manager lädt sie nur herunter und legt sie in die richtigen Ordner. Vielen Dank an:
+All mods are made by their respective authors. SX Mod Manager only downloads them and puts them in the right place. Many thanks to:
 
 - [StevensND/switch-port-mods](https://github.com/StevensND/switch-port-mods)
 - [StevensND/ue4-emuswitch-60fps](https://github.com/StevensND/ue4-emuswitch-60fps)
@@ -83,27 +84,27 @@ Alle Mods stammen von ihren Autoren. Der Manager lädt sie nur herunter und legt
 - [theboy181/switch-ptchtxt-mods](https://github.com/theboy181/switch-ptchtxt-mods)
 - [Wollnashorn/switch-mods](https://github.com/Wollnashorn/switch-mods)
 - [yuzu-mirror/yuzu-mod-archive](https://github.com/yuzu-mirror/yuzu-mod-archive)
-- Spielnamen und Icons: [blawar/titledb](https://github.com/blawar/titledb)
+- Game names and icons: [blawar/titledb](https://github.com/blawar/titledb)
 
-Die Mod-Listen werden einen Tag lang zwischengespeichert. GitHub erlaubt ohne Anmeldung 60 Abfragen pro Stunde, ein Start braucht davon 6.
+Mod lists are cached for one day. Without a login, GitHub allows 60 API requests per hour, and each start uses 6 of them.
 
-## Fehlersuche
+## Troubleshooting
 
-Ports haben kein sichtbares Terminal, deshalb steht alles im Log:
+Ports have no visible terminal, so everything goes to the log:
 
 ```bash
 cat /userdata/system/logs/sx-mod-manager.log
 ```
 
-- **Spiel wird nicht erkannt:** `prod.keys` fehlt oder die Datei ist beschädigt. Das Log nennt die betroffenen Dateien.
-- **Version fehlt:** Bei `.nsz`/`.xcz` (komprimiert) und bei Updates, die im Emulator („Install to NAND“) installiert sind, kann die Version nicht gelesen werden.
-- **Mod wirkt nicht:** Prüfe, ob die Mod-Version zu deiner Spielversion passt. Sie steht oben in der Mod-Liste.
+- **Game not detected:** `prod.keys` is missing or the file is damaged. The log lists the affected files.
+- **No version shown:** versions can't be read from compressed files (`.nsz`/`.xcz`) or from updates installed inside the emulator ("Install to NAND").
+- **Mod has no effect:** check that the mod's version matches your game version, which is shown at the top of the mod list.
 
-## Hinweis
+## Disclaimer
 
-Dieses Projekt enthält keine Spiele, Schlüssel oder Firmware und hilft nicht bei deren Beschaffung.
-Es steht in keiner Verbindung zu Nintendo oder dem Batocera-Projekt.
+This project contains no games, keys or firmware and does not help you obtain them.
+It is not affiliated with Nintendo or the Batocera project.
 
-## Lizenz
+## License
 
 [MIT](LICENSE)

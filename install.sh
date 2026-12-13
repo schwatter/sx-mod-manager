@@ -19,8 +19,6 @@ PORTS="$ROOT/roms/ports"
 STARTER="$PORTS/SX-Mod-Manager.sh"
 IMAGES="$PORTS/images"
 GAMELIST="$PORTS/gamelist.xml"
-OLD_APP="$ROOT/system/moddownloader"     # frühere Version (ModDownloader)
-OLD_STARTER="$PORTS/ModDownloader.sh"
 
 c_ok=$'\e[32m'; c_warn=$'\e[33m'; c_err=$'\e[31m'; c_off=$'\e[0m'
 say()  { echo "${c_ok}▶${c_off} $*"; }
@@ -59,9 +57,6 @@ if root is None:
     if mode == "remove":
         sys.exit(0)
     root = ET.Element("gameList")
-for g in root.findall("game"):                      # Eintrag der alten Version entfernen
-    if (g.findtext("path") or "") in ("./ModDownloader.sh", "ModDownloader.sh"):
-        root.remove(g)
 games = [g for g in root.findall("game") if (g.findtext("path") or "") in (PATH, PATH[2:])]
 if mode == "remove":
     for g in games:
@@ -126,22 +121,6 @@ sed "s#/userdata/#$ROOT/#g" "$SRC/ports/SX-Mod-Manager.sh" >"$STARTER"
 chmod +x "$STARTER"
 cp -f "$SRC/ports/images/sx-mod-manager-icon.png" "$SRC/ports/images/sx-mod-manager-marquee.png" "$IMAGES/"
 gamelist add
-
-# Umzug von der alten Version (ModDownloader)
-if [[ -d "$OLD_APP" && ! -f "$APP_DIR/.migrated" ]]; then
-    for f in config.json installed.json names.json icons.json tid_cache.json version_cache.json; do
-        if [[ -f "$OLD_APP/$f" && ! -f "$APP_DIR/$f" ]]; then cp "$OLD_APP/$f" "$APP_DIR/"; fi
-    done
-    if [[ -d "$OLD_APP/repo_cache" && ! -d "$APP_DIR/repo_cache" ]]; then
-        cp -r "$OLD_APP/repo_cache" "$APP_DIR/"
-    fi
-    touch "$APP_DIR/.migrated"
-    warn "Alte Version gefunden: Einstellungen übernommen. Den Ordner $OLD_APP kannst du löschen."
-fi
-if [[ -f "$OLD_STARTER" ]]; then
-    rm -f "$OLD_STARTER"
-    warn "Alten Port-Eintrag ModDownloader.sh entfernt."
-fi
 
 if [[ $UPDATE == 1 ]]; then
     say "SX Mod Manager aktualisiert."
