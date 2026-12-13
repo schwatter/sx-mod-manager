@@ -1,0 +1,14 @@
+# Laufzeitdaten der App (entstehen auf Batocera, gehören nicht ins Repo)
+app/config.json
+app/installed.json
+app/names.json
+app/icons.json
+app/tid_cache.json
+app/version_cache.json
+app/repo_cache/
+app/icons/
+app/libs/
+app/INSTALLED
+app/.migrated
+__pycache__/
+*.pyc
